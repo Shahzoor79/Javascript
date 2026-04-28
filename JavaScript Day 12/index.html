@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Day 12: DOM Events</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+      }
+
+      .assignment {
+        background: white;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .assignment h2 {
+        color: #007bff;
+        margin-bottom: 15px;
+        border-bottom: 2px solid #007bff;
+        padding-bottom: 10px;
+      }
+
+      /* Assignment 1 */
+      #clickBtn {
+        padding: 10px 20px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      #clickBtn:hover {
+        background-color: #218838;
+      }
+
+      #clickCount {
+        margin-top: 10px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      /* Assignment 2 */
+      .light-box {
+        width: 150px;
+        height: 150px;
+        border: 3px solid #333;
+        margin: 20px 0;
+        border-radius: 8px;
+        background-color: #ccc;
+        transition: background-color 0.3s ease;
+      }
+
+      .color-buttons {
+        display: flex;
+        gap: 10px;
+        margin: 10px 0;
+      }
+
+      .color-buttons button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        color: white;
+      }
+
+      #redBtn {
+        background-color: #dc3545;
+      }
+
+      #redBtn:hover {
+        background-color: #c82333;
+      }
+
+      #yellowBtn {
+        background-color: #ffc107;
+        color: #333;
+      }
+
+      #yellowBtn:hover {
+        background-color: #e0a800;
+      }
+
+      #greenBtn {
+        background-color: #28a745;
+      }
+
+      #greenBtn:hover {
+        background-color: #218838;
+      }
+
+      /* Assignment 3 */
+      .card {
+        background-color: white;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        width: 300px;
+        transition: all 0.3s ease;
+      }
+
+      .card h2 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: #333;
+        border: none;
+        padding: 0;
+      }
+
+      .card p {
+        color: #666;
+      }
+
+      /* Assignment 4 */
+      .paragraph {
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .paragraph:hover {
+        background-color: #efefef;
+      }
+
+      /* Assignment 5 */
+      .color-changer {
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        text-align: center;
+        border: 2px solid #ddd;
+      }
+
+      /* Assignment 6 */
+      #keyInput {
+        padding: 10px;
+        font-size: 16px;
+        border: 2px solid #007bff;
+        border-radius: 5px;
+        width: 300px;
+        margin: 10px 0;
+      }
+
+      #keyDisplay {
+        margin-top: 10px;
+        padding: 10px;
+        background-color: #e7f3ff;
+        border-left: 4px solid #007bff;
+        border-radius: 4px;
+      }
+
+      /* Assignment 7 */
+      #movingBox {
+        width: 50px;
+        height: 50px;
+        background-color: red;
+        position: absolute;
+        top: 100px;
+        left: 100px;
+        cursor: move;
+      }
+
+      .arrow-instructions {
+        background-color: #fff3cd;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 10px 0;
+        color: #856404;
+      }
+
+      /* Assignment 8 */
+      #loginForm,
+      #signupForm {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 300px;
+        margin: 15px 0;
+      }
+
+      #loginForm input,
+      #signupForm input,
+      #tweetBox,
+      #username {
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+
+      #loginForm input:focus,
+      #signupForm input:focus,
+      #tweetBox:focus,
+      #username:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+      }
+
+      #loginForm button,
+      #signupForm button,
+      #todoForm button {
+        padding: 10px 15px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      #loginForm button:hover,
+      #signupForm button:hover,
+      #todoForm button:hover {
+        background-color: #0056b3;
+      }
+
+      /* Assignment 10 */
+      #tweetBox {
+        resize: vertical;
+        min-height: 80px;
+        font-family: Arial, sans-serif;
+      }
+
+      #charCounter {
+        margin-top: 10px;
+        font-weight: bold;
+      }
+
+      #warning {
+        color: red;
+        margin-top: 5px;
+      }
+
+      /* Assignment 11 */
+      #status {
+        margin-top: 10px;
+        padding: 10px;
+        border-radius: 5px;
+        background-color: #f0f0f0;
+      }
+
+      /* Assignment 12 */
+      #todoForm {
+        display: flex;
+        gap: 10px;
+        margin: 15px 0;
+      }
+
+      #taskInput {
+        flex: 1;
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+
+      #taskList {
+        list-style: none;
+        margin-top: 15px;
+      }
+
+      #taskList li {
+        background-color: #f9f9f9;
+        padding: 12px;
+        margin: 8px 0;
+        border-radius: 5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-left: 4px solid #007bff;
+        transition: background-color 0.3s ease;
+      }
+
+      #taskList li:hover {
+        background-color: lightgreen;
+      }
+
+      .delete-btn {
+        padding: 5px 10px;
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+
+      .delete-btn:hover {
+        background-color: #c82333;
+      }
+
+      #taskCounter {
+        font-weight: bold;
+        color: #333;
+        margin: 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>JavaScript Day 12: DOM Events - All Assignments</h1>
+
+      <!-- Assignment 1 -->
+      <div class="assignment">
+        <h2>Assignment 1: Button Click Counter</h2>
+        <button id="clickBtn">Click Me</button>
+        <p id="clickCount">Button clicked 0 times</p>
+      </div>
+
+      <!-- Assignment 2 -->
+      <div class="assignment">
+        <h2>Assignment 2: Traffic Light Simulator</h2>
+        <div class="light-box"></div>
+        <div class="color-buttons">
+          <button id="redBtn">Red</button>
+          <button id="yellowBtn">Yellow</button>
+          <button id="greenBtn">Green</button>
+        </div>
+      </div>
+
+      <!-- Assignment 3 -->
+      <div class="assignment">
+        <h2>Assignment 3: Interactive Card (Mouse Hover)</h2>
+        <div class="card">
+          <h2>Interactive Card</h2>
+          <p>Hover over me to see the magic!</p>
+        </div>
+      </div>
+
+      <!-- Assignment 4 -->
+      <div class="assignment">
+        <h2>Assignment 4: Double Click Text Highlighter</h2>
+        <p id="para1" class="paragraph">
+          This is paragraph 1. Double click to highlight me!
+        </p>
+        <p id="para2" class="paragraph">
+          This is paragraph 2. Double click to highlight me!
+        </p>
+        <p id="para3" class="paragraph">
+          This is paragraph 3. Double click to highlight me!
+        </p>
+      </div>
+
+      <!-- Assignment 5 -->
+      <div class="assignment">
+        <h2>Assignment 5: Universal Color Changer (Using 'this')</h2>
+        <h1 class="color-changer">Click me - Heading 1</h1>
+        <h2 class="color-changer">Click me - Heading 2</h2>
+        <h3 class="color-changer">Click me - Heading 3</h3>
+        <button class="color-changer">Click me - Button</button>
+      </div>
+
+      <!-- Assignment 6 -->
+      <div class="assignment">
+        <h2>Assignment 6: Keyboard Events - Key Logger</h2>
+        <input type="text" id="keyInput" placeholder="Type here..." />
+        <p id="keyDisplay">Press any key...</p>
+      </div>
+
+      <!-- Assignment 7 -->
+      <div class="assignment">
+        <h2>Assignment 7: Arrow Key Navigation</h2>
+        <div class="arrow-instructions">
+          Use arrow keys to move the red box around the screen.
+        </div>
+        <div id="movingBox"></div>
+      </div>
+
+      <!-- Assignment 8 -->
+      <div class="assignment">
+        <h2>Assignment 8: Form Events - Login Form</h2>
+        <form id="loginForm">
+          <input type="text" id="username" placeholder="Username" />
+          <input type="password" id="password" placeholder="Password" />
+          <button type="submit">Login</button>
+        </form>
+      </div>
+
+      <!-- Assignment 9 -->
+      <div class="assignment">
+        <h2>Assignment 9: Form Validation - Signup Form</h2>
+        <form id="signupForm">
+          <input type="text" id="email" placeholder="Email" />
+          <input type="number" id="age" placeholder="Age" />
+          <button type="submit">Sign Up</button>
+        </form>
+      </div>
+
+      <!-- Assignment 10 -->
+      <div class="assignment">
+        <h2>Assignment 10: Input Event - Tweet Character Counter</h2>
+        <textarea id="tweetBox" placeholder="What's happening?"></textarea>
+        <p id="charCounter">0 / 100 characters</p>
+        <p id="warning"></p>
+      </div>
+
+      <!-- Assignment 11 -->
+      <div class="assignment">
+        <h2>Assignment 11: Change Event vs Input Event - Username Checker</h2>
+        <input type="text" id="username-checker" placeholder="Enter username" />
+        <p id="status">Enter a username...</p>
+      </div>
+
+      <!-- Assignment 12 -->
+      <div class="assignment">
+        <h2>Assignment 12: Complete To-Do List</h2>
+        <h3>My To-Do List</h3>
+        <form id="todoForm">
+          <input type="text" id="taskInput" placeholder="Enter a task" />
+          <button type="submit">Add Task</button>
+        </form>
+        <p id="taskCounter">Total tasks: 0</p>
+        <ul id="taskList"></ul>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
